@@ -10,6 +10,7 @@ async def main():
     # Create a session
     session = await client.create_session({
         "model": "gpt-5-mini",
+        "streaming": True
     })
 
     # Wait for response using session.idle event
