@@ -9,8 +9,7 @@ async def main():
 
     # Create a session
     session = await client.create_session({
-        "model": "gpt-5-mini",
-        "streaming": True
+        "model": "gpt-5"
     })
 
     # Wait for response using session.idle event
@@ -24,8 +23,8 @@ async def main():
 
     session.on(on_event)
 
-    prompt = f"""幫我蒐集台北股市今天交易量最大的股票代號，並列出前三名，時間是 {datetime.now().strftime('%Y-%m-%d')}。"""
-    await session.send({"prompt": prompt})
+    prompt = f"""請告訴我Google 2026年的CEO是誰"""
+    await session.send_and_wait({"prompt": prompt}, timeout=100)
     await done.wait()
 
     # Clean up
